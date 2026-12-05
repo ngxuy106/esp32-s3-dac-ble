@@ -7,7 +7,7 @@
 2. Mở link trên bằng **Chrome / Edge** (Windows, Mac, Android) hoặc **Bluefy** (iPhone).
 3. Bấm **Kết nối BLE** → chọn **`ESP32-S3-DAC`** → nhập mã ghép đôi lần đầu **`001122`** → chỉnh tần số (`1–9999 Hz`) và biên độ (`0–100%`) cho 4 kênh `CH1–CH4`.
 
-*(Trên Windows, cũng có thể chạy `Mo-Dashboard.cmd` và bấm phím **`1`** để mở trang Web BLE, hoặc **`2`** để mở Dashboard quản trị cục bộ `127.0.0.1:8765`.)*
+*(Trên máy tính chưa cài ESP-IDF: cắm cáp USB-C, mở link trên bằng Chrome/Edge và bấm **Nạp Firmware qua USB** để nạp trực tiếp không cần cài công cụ. Trên máy đã cài ESP-IDF: chạy `Nap-Firmware.cmd` để tự quét cổng COM và build/nạp, hoặc `Mo-Dashboard.cmd` để mở Dashboard `127.0.0.1:8765`.)*
 
 ---
 
