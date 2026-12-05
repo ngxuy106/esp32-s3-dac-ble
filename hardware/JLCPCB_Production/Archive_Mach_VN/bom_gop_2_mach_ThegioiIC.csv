@@ -1,0 +1,26 @@
+Nhom,KyHieu_MachVN,TenSanPham_ThegioiIC,Qty_TrongGio,DonGia_VND,ThanhTien_VND,TrangThai,URL_ThegioiIC
+1_ThemMoi_MachVN,J1 (DC 12V),DC5521 Dau Noi Nguon DC Cai 5521 Han PCB Kim 2.1mm,4,912,3648,Da them vao gio,https://www.thegioiic.com/dc5521-dau-noi-nguon-dc-cai-5521-han-pcb-kim-2-1mm
+1_ThemMoi_MachVN,U2 (ESD USB),USBLC6-2SC6 TVS DIODE 5.25V 17V SOT-23-6L,4,5040,20160,Da them vao gio,https://www.thegioiic.com/usblc6-2sc6-tvs-diode-5-25v-17v-sot-23-6l
+1_ThemMoi_MachVN,"D1,D2,D3",SS34 SMA Diode Schottky 3A,15,570,8550,Da them vao gio,https://www.thegioiic.com/ss34-sma-diode-schottky-3a
+1_ThemMoi_MachVN,C1,Tu Nhom SMD 100uF 25V 6.3x7.7mm,5,969,4845,Da them vao gio,https://www.thegioiic.com/tu-nhom-smd-100uf-25v-6-3x7-7mm
+1_ThemMoi_MachVN,"C15,C16",Tu Nhom SMD 10uF 25V 4x5.4mm,8,912,7296,Da them vao gio,https://www.thegioiic.com/tu-nhom-smd-10uf-25v-4x5-4mm
+1_ThemMoi_MachVN,"C2,C3,C7,C9,C12..14,C21",Tu Gom 0805 100nF (0.1uF) 50V,40,217,8680,Da them vao gio,https://www.thegioiic.com/tu-gom-0805-100nf-0-1uf-50v
+1_ThemMoi_MachVN,"C4,C5,C8,C11",Tu Gom 0805 10uF 25V,20,570,11400,Da them vao gio,https://www.thegioiic.com/tu-gom-0805-10uf-25v
+1_ThemMoi_MachVN,C10,Tu Gom 0805 1uF 50V,20,399,7980,Da them vao gio,https://www.thegioiic.com/tu-gom-0805-1uf-50v
+1_ThemMoi_MachVN,"C17,C19,C22..24",Tu Gom 0805 10nF 50V,20,217,4340,Da them vao gio,https://www.thegioiic.com/tu-gom-0805-10nf-50v
+1_ThemMoi_MachVN,"C18,C20",Tu Gom 0805 1nF 50V,20,342,6840,Da them vao gio,https://www.thegioiic.com/tu-gom-0805-1nf-50v
+1_ThemMoi_MachVN,"R3,R6",Dien Tro 1 KOhm 0805 5%,50,82,4100,Da them vao gio,https://www.thegioiic.com/dien-tro-1-kohm-0805-5-
+1_ThemMoi_MachVN,"R4,R5,R10,R11,R20..22",Dien Tro 10 KOhm 0805 5%,50,82,4100,Da them vao gio,https://www.thegioiic.com/dien-tro-10-kohm-0805-5-
+1_ThemMoi_MachVN,R7,Dien Tro 10 Ohm 0805 5%,50,82,4100,Da them vao gio,https://www.thegioiic.com/dien-tro-10-ohm-0805-5-
+1_ThemMoi_MachVN,"R8,R9,R16,R17",Dien Tro 100 Ohm 0805 1%,50,95,4750,Da them vao gio,https://www.thegioiic.com/dien-tro-100-ohm-0805-1-
+1_ThemMoi_MachVN,"R12,R14,R18,R19",Dien Tro 4.7 KOhm 0805 1%,50,95,4750,Da them vao gio,https://www.thegioiic.com/dien-tro-4-7-kohm-0805-1-
+1_ThemMoi_MachVN,"R13,R15",Dien Tro 47 KOhm 0805 1%,50,95,4750,Da them vao gio,https://www.thegioiic.com/dien-tro-47-kohm-0805-1-
+2_TangSoLuong_DungChung,SW3 (EC11),EC11 Rotary Encoder 20 Vi Tri Truc Dai 20mm,5,11000,55000,Da tang 1 -> 5,https://www.thegioiic.com/ec11-rotary-encoder-20-vi-tri-truc-dai-20mm
+2_TangSoLuong_DungChung,J2 (USB-C 16P),Cong USB Cai 3.1 Type C 16 Chan Thang Dan SMD,5,1710,8550,Da tang 1 -> 5,https://www.thegioiic.com/cong-usb-cai-3-1-type-c-16-chan-thang-dan-smd
+2_TangSoLuong_DungChung,U1 (LM7805),LM7805T IC On Ap 5V 1.5A TO-220-3,5,6840,34200,Da tang 1 -> 5,https://www.thegioiic.com/lm7805t-ic-on-ap-5v-1-5a-to-220-3
+2_TangSoLuong_DungChung,U3 (AMS1117),AMS1117-3.3V IC On Ap 3.3V 1A SOT-223,5,3990,19950,Da tang 1 -> 5,https://www.thegioiic.com/ams1117-3-3v-ic-on-ap-3-3v-1a-sot-223
+2_TangSoLuong_DungChung,"U6,U7 (MCP6002)",MCP6002-I/SN IC OPAMP 2 Circuit 1MHz 8-SOIC,10,7410,74100,Da tang 1 -> 10,https://www.thegioiic.com/mcp6002-i-sn-ic-opamp-general-purpose-amplifier-2-circuit-1mhz-8-soic
+3_HetHang_DatRieng,U5 (DAC Mach VN),MCP4922-E/SL SOIC-14 12-bit Dual DAC,0,0,0,HET HANG (Dat rieng),https://www.thegioiic.com/mcp4922-e-p-ic-dac-12-bit-2-channel-14-dip
+3_HetHang_DatRieng,U4 (DAC Mach JLC),MCP4822-E/SN SOIC-8 12-bit Dual DAC,0,44460,0,HET HANG (Dat rieng),https://www.thegioiic.com/mcp4822-e-sn-ic-dac-12-bit-2-channel-8-soic
+3_HetHang_DatRieng,C6 (Tantalum),Tu Tantalum SMD 22uF Case B (3528),0,0,0,HET HANG (Co the thay bang tu gom 1206/0805 22uF),
+3_HetHang_DatRieng,J3 (Audio 3.5mm 3P),Jack Audio 3.5mm 3 chan ngang (SJ1-3523N / PJ-320A),0,0,0,HET HANG (PJ-307 5 chan khac footprint),

@@ -1,0 +1,7 @@
+.ota-venv/
+build/
+__pycache__/
+.vscode/
+graphify-out/
+hardware/
+.github/

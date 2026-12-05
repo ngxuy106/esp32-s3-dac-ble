@@ -1,0 +1,32 @@
+{
+  "stl": "C:\\New folder\\KicadProject_PCBDesign\\esp32_s3_Dac\\cad3d_enclosure\\top_lid.stl",
+  "preview_png": "C:\\New folder\\KicadProject_PCBDesign\\esp32_s3_Dac\\cad3d_enclosure\\top_lid_preview.png",
+  "viewer_html": "C:\\New folder\\KicadProject_PCBDesign\\esp32_s3_Dac\\cad3d_enclosure\\top_lid_viewer.html",
+  "metrics": {
+    "watertight": true,
+    "winding_consistent": true,
+    "vertices": 4216,
+    "faces": 8476,
+    "size_mm": {
+      "x": 105.8,
+      "y": 81.8,
+      "z": 7.2
+    },
+    "bounds_mm": {
+      "min": [
+        -52.9,
+        -40.9,
+        0.0
+      ],
+      "max": [
+        52.9,
+        40.9,
+        7.2
+      ]
+    },
+    "volume_cm3": 14.69,
+    "est_weight_pla_solid_g": 18.2,
+    "est_weight_pla_20infill_g": 6.4,
+    "warnings": []
+  }
+}

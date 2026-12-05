@@ -1,0 +1,34 @@
+{
+  "stl": "C:\\New folder\\KicadProject_PCBDesign\\esp32_s3_Dac\\cad3d_enclosure\\assembly_preview.stl",
+  "preview_png": "C:\\New folder\\KicadProject_PCBDesign\\esp32_s3_Dac\\cad3d_enclosure\\assembly_preview_preview.png",
+  "viewer_html": "C:\\New folder\\KicadProject_PCBDesign\\esp32_s3_Dac\\cad3d_enclosure\\assembly_preview_viewer.html",
+  "metrics": {
+    "watertight": false,
+    "winding_consistent": true,
+    "vertices": 7902,
+    "faces": 16136,
+    "size_mm": {
+      "x": 105.8,
+      "y": 81.8,
+      "z": 22.1
+    },
+    "bounds_mm": {
+      "min": [
+        -52.9,
+        -40.9,
+        0.0
+      ],
+      "max": [
+        52.9,
+        40.9,
+        22.1
+      ]
+    },
+    "volume_cm3": 0.0,
+    "est_weight_pla_solid_g": 0.0,
+    "est_weight_pla_20infill_g": 0.0,
+    "warnings": [
+      "Lưới KHÔNG kín khối (not watertight) — cần kiểm tra lại phép hợp/trừ CAD."
+    ]
+  }
+}

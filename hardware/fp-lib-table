@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "esp32dac_custom")(type "KiCad")(uri "${KIPRJMOD}/libs/esp32dac_custom.pretty")(options "")(descr "Custom footprint library for esp32dac project"))
+)

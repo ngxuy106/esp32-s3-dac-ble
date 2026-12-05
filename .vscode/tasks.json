@@ -1,0 +1,58 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "ESP32-S3: Build Only",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}\\Build-FlashBLE.ps1",
+                "-BuildOnly"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "ESP32-S3: Build & Flash BLE",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}\\Build-FlashBLE.ps1"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "Graphify: Sync System Graph",
+            "type": "shell",
+            "command": "python",
+            "args": [
+                "${workspaceFolder}\\build_system_graph.py"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "Dashboard: Start Localhost (127.0.0.1:8765)",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-File",
+                "${workspaceFolder}\\dashboard\\start.ps1"
+            ],
+            "problemMatcher": []
+        }
+    ]
+}

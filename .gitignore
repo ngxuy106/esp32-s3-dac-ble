@@ -1,0 +1,8 @@
+/build/
+/.ota-venv/
+/graphify-out/
+__pycache__/
+*.py[cod]
+/sdkconfig.old
+*.lck
+.history/

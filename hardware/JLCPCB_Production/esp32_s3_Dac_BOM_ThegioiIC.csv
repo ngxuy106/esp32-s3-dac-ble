@@ -1,0 +1,30 @@
+STT,Designators,Value_Spec,Package,Qty_Can,Qty_GioHang_MOQ,DonGia_VND,ThanhTien_VND,TrangThai,TenSanPham_ThegioiIC,URL_ThegioiIC
+1,U1,ESP32-S3-WROOM-1-N4,ESP32-S3-WROOM-1,1,1,136202,136202,Con hang,ESP32-S3-WROOM-1-N4 Module WiFi Bluetooth 4MB Flash 2.4GHz,https://www.thegioiic.com/esp32-s3-wroom-1-n4-module-wifi-bluetooth-4mb-flash-2-4ghz
+2,U4,MCP4822-E/SN,SOIC-8,1,0,44460,0,HET HANG (Chua them),MCP4822-E/SN IC DAC 12 Bit 2 Channel 8-SOIC,https://www.thegioiic.com/mcp4822-e-sn-ic-dac-12-bit-2-channel-8-soic
+3,U5,MCP6002-I/SN,SOIC-8,1,1,7410,7410,Con hang,MCP6002-I/SN IC OPAMP General Purpose Amplifier 2 Circuit 1MHz 8-SOIC,https://www.thegioiic.com/mcp6002-i-sn-ic-opamp-general-purpose-amplifier-2-circuit-1mhz-8-soic
+4,U2,AMS1117-3.3,SOT-223,1,1,3990,3990,Con hang,AMS1117-3.3V IC On Ap 3.3V 1A SOT-223,https://www.thegioiic.com/ams1117-3-3v-ic-on-ap-3-3v-1a-sot-223
+5,U9,LM7805T,TO-220-3,1,1,6840,6840,Con hang,LM7805T IC On Ap 5V 1.5A TO-220-3,https://www.thegioiic.com/lm7805t-ic-on-ap-5v-1-5a-to-220-3
+6,"D1, D5",SS14,SMA (DO-214AC),2,20,342,6840,Con hang,SS14 SMA Diode Schottky 1A 1N5819,https://www.thegioiic.com/ss14-sma-diode-schottky-1a-1n5819
+7,D2,LED Red,0805 SMD,1,20,262,5240,Con hang,LED Do 0805 Dan SMD Trong Suot,https://www.thegioiic.com/led-do-0805-dan-smd-trong-suot
+8,D3,LED Green,0805 SMD,1,20,262,5240,Con hang,LED Xanh La 0805 Dan SMD Trong Suot,https://www.thegioiic.com/led-xanh-la-0805-dan-smd-trong-suot
+9,J1,USB Type-C 16P,TYPE-C-31-M-12 SMD,1,1,1710,1710,Con hang,Cong USB Cai 3.1 Type C 16 Chan Thang Dan SMD,https://www.thegioiic.com/cong-usb-cai-3-1-type-c-16-chan-thang-dan-smd
+10,J6,PJ-307 Audio 3.5mm,5P Horizontal THT,1,1,1140,1140,Con hang,PJ-307 Cong Audio 3.5mm 3 Cuc 5 Chan Han PCB Mau Xanh La,https://www.thegioiic.com/pj-307-cong-audio-3-5mm-3-cuc-5-chan-han-pcb-mau-xanh-la
+11,SW4,EC11 Rotary Encoder,EC11 H20mm THT,1,1,11000,11000,Con hang,EC11 Rotary Encoder 20 Vi Tri Truc Dai 20mm,https://www.thegioiic.com/ec11-rotary-encoder-20-vi-tri-truc-dai-20mm
+12,"SW1, SW2",SW_PUSH 6x6mm,4P 6x6x6mm THT,2,20,456,9120,Con hang,Nut Nhan 6x6mm Cao 6mm 4 Chan Xuyen Lo,https://www.thegioiic.com/nut-nhan-6x6mm-cao-6mm-4-chan-xuyen-lo
+13,"J2, J3, J4, J5, J7, J8",PinHeader 1x40 2.54mm (tong 34 chan),1x40 Male THT,2,5,798,3990,Con hang,Hang Rao Duc Don 2.54mm 40 Chan 1 Hang Cao 11.2mm Mau Den,https://www.thegioiic.com/hang-rao-duc-don-2-54mm-40-chan-1-hang-cao-11-2mm-xuyen-lo-mau-den
+14,"C2, C4, C11, C20, C30, C31, C35",100nF 50V,1206 SMD,7,10,570,5700,Con hang,Tu Gom 1206 100nF (0.1uF) 50V,https://www.thegioiic.com/tu-gom-1206-100nf-0-1uf-50v
+15,"C1, C19, C29, C32, C33",10uF 16V,1206 SMD,5,5,1140,5700,Con hang,Tu Gom 1206 10uF 16V,https://www.thegioiic.com/tu-gom-1206-10uf-16v
+16,C3,22uF 10V,1206 SMD,1,1,1140,1140,Con hang,Tu Gom 1206 22uF 10V,https://www.thegioiic.com/tu-gom-1206-22uf-10v
+17,C34,2.2uF 25V,1206 SMD,1,1,1140,1140,Con hang,Tu Gom 1206 2.2uF 25V,https://www.thegioiic.com/tu-gom-1206-2-2uf-25v
+18,C7,1uF 16V,1206 SMD,1,1,1140,1140,Con hang,Tu Gom 1206 1uF 16V,https://www.thegioiic.com/tu-gom-1206-1uf-16v
+19,"C13, C15",22nF 50V,1206 SMD,2,10,570,5700,Con hang,Tu Gom 1206 22nF 50V,https://www.thegioiic.com/tu-gom-1206-22nf-50v
+20,"C10, C12, C14, C16, C21, C22, C23",4.7nF 50V,1206 SMD,7,10,570,5700,Con hang,Tu Gom 1206 4.7nF 50V,https://www.thegioiic.com/tu-gom-1206-4-7nf-50v
+21,"C8, C9",1nF 50V,1206 SMD,2,20,456,9120,Con hang,Tu Gom 1206 1nF 50V,https://www.thegioiic.com/tu-gom-1206-1nf-50v
+22,"R7, R8, R9, R10, R20, R21, R22",10k 1%,1206 SMD,7,25,114,2850,Con hang,Dien Tro 10 KOhm 1206 1%,https://www.thegioiic.com/dien-tro-10-kohm-1206-1-
+23,"R4, R12, R14, R15, R16, R23",2.2k 1%,1206 SMD,6,25,114,2850,Con hang,Dien Tro 2.2 KOhm 1206 1%,https://www.thegioiic.com/dien-tro-2-2-kohm-1206-1-
+24,"R38, R39",100k 5%,1206 SMD,2,25,87,2175,Con hang,Dien Tro 100 KOhm 1206 5%,https://www.thegioiic.com/dien-tro-100-kohm-1206-5-
+25,"R11, R13",470R 1%,1206 SMD,2,25,114,2850,Con hang,Dien Tro 470 Ohm 1206 1%,https://www.thegioiic.com/dien-tro-470-ohm-1206-1-
+26,"R34, R35",100R 1%,1206 SMD,2,25,114,2850,Con hang,Dien Tro 100 Ohm 1206 1%,https://www.thegioiic.com/dien-tro-100-ohm-1206-1-
+27,R24,10R 5%,1206 SMD,1,25,101,2525,Con hang,Dien Tro 10 Ohm 1206 5%,https://www.thegioiic.com/dien-tro-10-ohm-1206-5-
+28,R3,1R 5%,1206 SMD,1,25,171,4275,Con hang,Dien Tro 1 Ohm 1206 5%,https://www.thegioiic.com/dien-tro-1-ohm-1206-5-
+29,"R1, R2",5.1k 1%,0805 SMD,2,50,95,4750,Con hang,Dien Tro 5.1 KOhm 0805 1%,https://www.thegioiic.com/dien-tro-5-1-kohm-0805-1-

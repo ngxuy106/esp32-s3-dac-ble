@@ -1,0 +1,32 @@
+{
+  "stl": "C:\\New folder\\KicadProject_PCBDesign\\esp32_s3_Dac\\cad3d_enclosure\\bottom_case.stl",
+  "preview_png": "C:\\New folder\\KicadProject_PCBDesign\\esp32_s3_Dac\\cad3d_enclosure\\bottom_case_preview.png",
+  "viewer_html": "C:\\New folder\\KicadProject_PCBDesign\\esp32_s3_Dac\\cad3d_enclosure\\bottom_case_viewer.html",
+  "metrics": {
+    "watertight": true,
+    "winding_consistent": true,
+    "vertices": 3824,
+    "faces": 7660,
+    "size_mm": {
+      "x": 105.8,
+      "y": 81.8,
+      "z": 20.1
+    },
+    "bounds_mm": {
+      "min": [
+        -52.9,
+        -40.9,
+        0.0
+      ],
+      "max": [
+        52.9,
+        40.9,
+        20.1
+      ]
+    },
+    "volume_cm3": 31.0,
+    "est_weight_pla_solid_g": 38.4,
+    "est_weight_pla_20infill_g": 13.5,
+    "warnings": []
+  }
+}
