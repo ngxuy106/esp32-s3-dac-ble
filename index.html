@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1220">
+  <title>ESP32-S3 DAC — Điều khiển BLE</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: #121b2e;
+      --panel-2: #18233a;
+      --border: #253454;
+      --text: #e6edf8;
+      --muted: #93a4c3;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+      --ch1: #38bdf8;
+      --ch2: #a855f7;
+      --ch3: #22c55e;
+      --ch4: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 16px; }
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 14px 16px; background: var(--panel);
+      border: 1px solid var(--border); border-radius: 14px; margin-bottom: 14px;
+    }
+    .title h1 { margin: 0; font-size: 1.15rem; letter-spacing: 0.2px; }
+    .title p { margin: 2px 0 0; font-size: 0.84rem; color: var(--muted); }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+      background: var(--panel-2); border: 1px solid var(--border); color: var(--muted);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+    .badge.ok { color: #bbf7d0; border-color: #166534; }
+    .badge.ok .dot { background: var(--ok); }
+    .badge.warn { color: #fde68a; border-color: #854d0e; }
+    .badge.warn .dot { background: var(--warn); }
+    button {
+      cursor: pointer; border: 1px solid var(--border); border-radius: 10px;
+      padding: 9px 14px; font-size: 0.88rem; font-weight: 600;
+      background: var(--panel-2); color: var(--text); transition: 0.15s;
+    }
+    button:hover:not(:disabled) { border-color: var(--accent); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    button.primary:hover:not(:disabled) { background: #0369a1; }
+    button.danger { background: #7f1d1d; border-color: #ef4444; color: #fee2e2; }
+    .banner {
+      padding: 10px 14px; border-radius: 10px; margin-bottom: 14px; font-size: 0.86rem;
+      background: #172554; border: 1px solid #1d4ed8; color: #dbeafe;
+    }
+    .banner.error { background: #450a0a; border-color: #b91c1c; color: #fecaca; }
+    .scope-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px; margin-bottom: 14px;
+    }
+    .scope-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 8px; margin-bottom: 10px;
+    }
+    .scope-head h2 { margin: 0; font-size: 0.96rem; }
+    .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.8rem; color: var(--muted); }
+    .legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .swatch { width: 10px; height: 10px; border-radius: 3px; }
+    canvas {
+      width: 100%; height: 190px; display: block;
+      background: #070d18; border: 1px solid var(--border); border-radius: 10px;
+    }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 12px; margin-bottom: 14px;
+    }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .card-head { display: flex; justify-content: space-between; align-items: center; }
+    .ch-name { font-weight: 700; font-size: 0.96rem; display: flex; align-items: center; gap: 7px; }
+    .ch-tag { font-size: 0.72rem; padding: 2px 7px; border-radius: 6px; background: var(--panel-2); color: var(--muted); }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; color: var(--muted); }
+    .field-row input[type="number"] {
+      width: 84px; padding: 4px 7px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-weight: 600; text-align: right;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    .steps { display: flex; gap: 5px; flex-wrap: wrap; }
+    .steps button { flex: 1; padding: 5px 6px; font-size: 0.75rem; border-radius: 7px; }
+    .log-box {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .log-box h3 { margin: 0 0 8px; font-size: 0.88rem; color: var(--muted); }
+    pre {
+      margin: 0; max-height: 140px; overflow: auto; font-size: 0.78rem;
+      color: #cbd5e1; white-space: pre-wrap; word-break: break-word;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="title">
+        <h1>ESP32-S3-DAC · Web Bluetooth</h1>
+        <p>Điều khiển trực tiếp 4 kênh qua BLE (không cần đổi Wi-Fi, không mất Internet)</p>
+      </div>
+      <div class="actions">
+        <span id="statusBadge" class="badge"><span class="dot"></span><span id="statusText">Chưa kết nối</span></span>
+        <button id="btnConnect" class="primary">Kết nối BLE</button>
+        <button id="btnDisconnect" class="danger" disabled>Ngắt</button>
+        <button id="btnRefresh" disabled>Đọc lại</button>
+        <button id="btnPing" disabled>PING</button>
+      </div>
+    </header>
+
+    <div id="infoBanner" class="banner">
+      Nhấn <b>Kết nối BLE</b> và chọn <b>ESP32-S3-DAC</b> (mã ghép đôi lần đầu: <b>001122</b>). Hỗ trợ Chrome/Edge trên Windows, Mac, Android và Bluefy trên iOS.
+    </div>
+
+    <section class="scope-card">
+      <div class="scope-head">
+        <h2>Mô phỏng dạng sóng thời gian thực (theo thông số trên mạch)</h2>
+        <div class="legend">
+          <span><i class="swatch" style="background:var(--ch1)"></i>CH1 DAC</span>
+          <span><i class="swatch" style="background:var(--ch2)"></i>CH2 DAC</span>
+          <span><i class="swatch" style="background:var(--ch3)"></i>CH3 PWM</span>
+          <span><i class="swatch" style="background:var(--ch4)"></i>CH4 PWM</span>
+        </div>
+      </div>
+      <canvas id="scope" width="900" height="190"></canvas>
+    </section>
+
+    <section id="channelGrid" class="grid"></section>
+
+    <section class="log-box">
+      <h3>Nhật ký BLE</h3>
+      <pre id="log"></pre>
+    </section>
+  </div>
+
+  <script>
+    const DEVICE_NAME = "ESP32-S3-DAC";
+    const SERVICE_UUID = "fa9f1000-bd45-4fb0-a0e1-6485586046d1";
+    const COMMAND_UUID = "fa9f1001-bd45-4fb0-a0e1-6485586046d1";
+    const CHANNELS_UUID = "fa9f1003-bd45-4fb0-a0e1-6485586046d1";
+
+    const CHANNELS_META = [
+      { id: 0, name: "CH1", tag: "MCP4822 DAC A", color: "#38bdf8" },
+      { id: 1, name: "CH2", tag: "MCP4822 DAC B", color: "#a855f7" },
+      { id: 2, name: "CH3", tag: "PWM IO21", color: "#22c55e" },
+      { id: 3, name: "CH4", tag: "PWM IO14", color: "#f59e0b" },
+    ];
+
+    const state = CHANNELS_META.map(() => ({ freq: 1000, amp: 0, dirty: false }));
+
+    let bleDevice = null;
+    let cmdChar = null;
+    let chChar = null;
+    let pollTimer = null;
+    let busy = false;
+
+    const $ = (id) => document.getElementById(id);
+    const logEl = $("log");
+
+    function addLog(msg) {
+      const ts = new Date().toLocaleTimeString("vi-VN", { hour12: false });
+      logEl.textContent = `[${ts}] ${msg}\n` + logEl.textContent.slice(0, 4000);
+    }
+
+    function setStatus(mode, text) {
+      const badge = $("statusBadge");
+      badge.className = "badge" + (mode ? " " + mode : "");
+      $("statusText").textContent = text;
+      const connected = mode === "ok";
+      $("btnConnect").disabled = connected || mode === "warn";
+      $("btnDisconnect").disabled = !connected;
+      $("btnRefresh").disabled = !connected;
+      $("btnPing").disabled = !connected;
+      document.querySelectorAll(".btn-apply").forEach((b) => { b.disabled = !connected; });
+    }
+
+    function clamp(v, lo, hi) {
+      return Math.max(lo, Math.min(hi, Math.round(Number(v) || 0)));
+    }
+
+    function buildCards() {
+      const grid = $("channelGrid");
+      grid.innerHTML = "";
+      CHANNELS_META.forEach((m) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-head">
+            <span class="ch-name"><i class="swatch" style="background:${m.color}"></i>${m.name}</span>
+            <span class="ch-tag">${m.tag}</span>
+          </div>
+          <div class="field">
+            <div class="field-row">
+              <span>Tần số (1–9999 Hz)</span>
+              <input type="number" id="freqNum${m.id}" min="1" max="9999" value="${state[m.id].freq}">
+            </div>
+            <input type="range" id="freqRng${m.id}" min="1" max="9999" value="${state[m.id].freq}">
+            <div class="steps">
+              <button type="button" data-ch="${m.id}" data-df="-100">-100</button>
+              <button type="button" data-ch="${m.id}" data-df="-10">-10</button>
+              <button type="button" data-ch="${m.id}" data-df="10">+10</button>
+              <button type="button" data-ch="${m.id}" data-df="100">+100</button>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-row">
+              <span>Biên độ (0–100%)</span>
+              <input type="number" id="ampNum${m.id}" min="0" max="100" value="${state[m.id].amp}">
+            </div>
+            <input type="range" id="ampRng${m.id}" min="0" max="100" value="${state[m.id].amp}">
+          </div>
+          <button type="button" class="primary btn-apply" id="btnApply${m.id}" disabled>Áp dụng ${m.name}</button>
+        `;
+        grid.appendChild(card);
+
+        const syncFreq = (val) => {
+          const f = clamp(val, 1, 9999);
+          state[m.id].freq = f;
+          state[m.id].dirty = true;
+          $(`freqNum${m.id}`).value = f;
+          $(`freqRng${m.id}`).value = f;
+        };
+        const syncAmp = (val) => {
+          const a = clamp(val, 0, 100);
+          state[m.id].amp = a;
+          state[m.id].dirty = true;
+          $(`ampNum${m.id}`).value = a;
+          $(`ampRng${m.id}`).value = a;
+        };
+
+        $(`freqNum${m.id}`).addEventListener("input", (e) => syncFreq(e.target.value));
+        $(`freqRng${m.id}`).addEventListener("input", (e) => syncFreq(e.target.value));
+        $(`ampNum${m.id}`).addEventListener("input", (e) => syncAmp(e.target.value));
+        $(`ampRng${m.id}`).addEventListener("input", (e) => syncAmp(e.target.value));
+        card.querySelectorAll("[data-df]").forEach((btn) => {
+          btn.addEventListener("click", () => syncFreq(state[m.id].freq + Number(btn.dataset.df)));
+        });
+        $(`btnApply${m.id}`).addEventListener("click", () => writeChannel(m.id));
+      });
+    }
+
+    function renderInputs(force = false) {
+      CHANNELS_META.forEach((m) => {
+        if (!force && state[m.id].dirty) return;
+        $(`freqNum${m.id}`).value = state[m.id].freq;
+        $(`freqRng${m.id}`).value = state[m.id].freq;
+        $(`ampNum${m.id}`).value = state[m.id].amp;
+        $(`ampRng${m.id}`).value = state[m.id].amp;
+      });
+    }
+
+    async function readChannels(force = false) {
+      if (!chChar || busy) return;
+      busy = true;
+      try {
+        const dv = await chChar.readValue();
+        if (dv.byteLength !== 12) {
+          throw new Error(`Độ dài gói đọc không hợp lệ (${dv.byteLength} byte, cần 12 byte)`);
+        }
+        for (let i = 0; i < 4; i++) {
+          if (!force && state[i].dirty) continue;
+          state[i].freq = dv.getUint16(i * 3, true);
+          state[i].amp = dv.getUint8(i * 3 + 2);
+          state[i].dirty = false;
+        }
+        renderInputs(force);
+        if (force) addLog("Đã đọc đồng bộ 4 kênh từ ESP32-S3-DAC.");
+      } catch (err) {
+        addLog("Lỗi đọc kênh: " + err.message);
+      } finally {
+        busy = false;
+      }
+    }
+
+    async function writeChannel(ch) {
+      if (!chChar) return;
+      const freq = clamp($(`freqNum${ch}`).value, 1, 9999);
+      const amp = clamp($(`ampNum${ch}`).value, 0, 100);
+      const payload = new Uint8Array([0x53, ch, freq & 0xff, (freq >> 8) & 0xff, amp]); // 'S'
+      busy = true;
+      try {
+        await chChar.writeValueWithResponse(payload);
+        state[ch].freq = freq;
+        state[ch].amp = amp;
+        state[ch].dirty = false;
+        addLog(`Đã ghi CH${ch + 1}: ${freq} Hz, ${amp}% (đã lưu NVS & cập nhật ngõ ra).`);
+      } catch (err) {
+        addLog(`Lỗi ghi CH${ch + 1}: ` + err.message);
+      } finally {
+        busy = false;
+      }
+    }
+
+    async function sendPing() {
+      if (!cmdChar) return;
+      try {
+        await cmdChar.writeValueWithResponse(new TextEncoder().encode("PING"));
+        const dv = await cmdChar.readValue();
+        const reply = new TextDecoder().decode(dv);
+        addLog(`PING -> ${reply}`);
+      } catch (err) {
+        addLog("Lỗi PING: " + err.message);
+      }
+    }
+
+    function cleanupConnection() {
+      if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+      cmdChar = null;
+      chChar = null;
+      setStatus("", "Chưa kết nối");
+    }
+
+    async function connectBLE() {
+      if (!navigator.bluetooth) {
+        const b = $("infoBanner");
+        b.className = "banner error";
+        b.textContent = "Trình duyệt hiện tại không hỗ trợ Web Bluetooth. Hãy mở trang này bằng Chrome/Edge (qua HTTPS hoặc localhost) hoặc Bluefy trên iOS.";
+        return;
+      }
+      setStatus("warn", "Đang kết nối...");
+      try {
+        bleDevice = await navigator.bluetooth.requestDevice({
+          filters: [{ name: DEVICE_NAME }],
+          optionalServices: [SERVICE_UUID],
+        });
+        bleDevice.addEventListener("gattserverdisconnected", () => {
+          addLog("Đã ngắt kết nối BLE.");
+          cleanupConnection();
+        });
+        const server = await bleDevice.gatt.connect();
+        const service = await server.getPrimaryService(SERVICE_UUID);
+        cmdChar = await service.getCharacteristic(COMMAND_UUID);
+        chChar = await service.getCharacteristic(CHANNELS_UUID);
+        setStatus("ok", "Đã kết nối BLE");
+        addLog(`Đã kết nối tới ${bleDevice.name || DEVICE_NAME}.`);
+        await readChannels(true);
+        pollTimer = setInterval(() => readChannels(false), 2000);
+      } catch (err) {
+        addLog("Kết nối BLE thất bại: " + err.message);
+        cleanupConnection();
+      }
+    }
+
+    function disconnectBLE() {
+      if (bleDevice && bleDevice.gatt.connected) {
+        bleDevice.gatt.disconnect();
+      }
+      cleanupConnection();
+    }
+
+    // Live 60 FPS oscilloscope preview from current channel parameters
+    function drawScope(ts) {
+      const canvas = $("scope");
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.fillStyle = "#070d18";
+      ctx.fillRect(0, 0, w, h);
+
+      // Grid
+      ctx.strokeStyle = "#17233a";
+      ctx.lineWidth = 1;
+      for (let x = 0; x <= w; x += w / 10) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+      }
+      for (let y = 0; y <= h; y += h / 4) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+      }
+
+      const t = ts * 0.002;
+      CHANNELS_META.forEach((m) => {
+        const { freq, amp } = state[m.id];
+        if (amp <= 0) return;
+        const cycles = 1 + Math.log10(Math.max(1, freq)) * 2.2;
+        const mag = (amp / 100) * (h * 0.38);
+        ctx.strokeStyle = m.color;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (let x = 0; x < w; x++) {
+          const phase = (x / w) * cycles * Math.PI * 2 - t * (1 + cycles * 0.15);
+          const y = h / 2 - Math.sin(phase) * mag;
+          if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      });
+      requestAnimationFrame(drawScope);
+    }
+
+    buildCards();
+    $("btnConnect").addEventListener("click", connectBLE);
+    $("btnDisconnect").addEventListener("click", disconnectBLE);
+    $("btnRefresh").addEventListener("click", () => readChannels(true));
+    $("btnPing").addEventListener("click", sendPing);
+    if (!navigator.bluetooth) {
+      const b = $("infoBanner");
+      b.className = "banner error";
+      b.textContent = "Trình duyệt hoặc ngữ cảnh hiện tại chưa bật Web Bluetooth (cần HTTPS hoặc localhost trên Chrome/Edge/Bluefy).";
+    }
+    requestAnimationFrame(drawScope);
+  </script>
+</body>
+</html>
