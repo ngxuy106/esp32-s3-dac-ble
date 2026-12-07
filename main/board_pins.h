@@ -17,9 +17,9 @@
 #define PIN_PWM_CH4         GPIO_NUM_14  // -> J4.3 (/CH4_OUT)
 
 // --- I2C OLED Routing ---
-// Active bring-up uses expansion header J5 (IO7/IO16).
-// Set BOARD_OLED_PORT_J5 to 0 when connecting OLED to native header J2 (SDA=IO8, SCL=IO9).
-#define BOARD_OLED_PORT_J5  1
+// Set BOARD_OLED_PORT_J5 to 0 for native I2C bus J2 / J8 (SDA=IO8, SCL=IO9).
+// Set BOARD_OLED_PORT_J5 to 1 for expansion header J5 (IO7/IO16).
+#define BOARD_OLED_PORT_J5  0
 #define PIN_I2C_SDA         GPIO_NUM_8   // J2.4 & J8.5
 #define PIN_I2C_SCL         GPIO_NUM_9   // J2.3 & J8.4
 #define PIN_I2C_J5_A        GPIO_NUM_7   // J5.4 (test bring-up)

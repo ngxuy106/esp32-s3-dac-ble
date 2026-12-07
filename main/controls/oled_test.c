@@ -219,6 +219,39 @@ static bool render_and_flush(bool ble, bool wifi, encoder_view_t view,
     return true;
 }
 
+static esp_err_t oled_send_init_sequence(i2c_master_bus_handle_t handle)
+{
+    // SSD1306 128x64 (0.96"): send per-command chunks with charge-pump settle and retry.
+    static const uint8_t cmds[][2] = {
+        {1, 0xae}, {2, 0xd5}, {0, 0x80}, {2, 0xa8}, {0, 0x3f},
+        {2, 0xd3}, {0, 0x00}, {1, 0x40}, {2, 0x8d}, {0, 0x14},
+        {2, 0x20}, {0, 0x00}, {1, 0xa1}, {1, 0xc8}, {2, 0xda}, {0, 0x12},
+        {2, 0x81}, {0, 0x8f}, {2, 0xd9}, {0, 0xf1}, {2, 0xdb}, {0, 0x40},
+        {1, 0xa4}, {1, 0xa6}, {1, 0xaf}
+    };
+    esp_err_t init_result = ESP_OK;
+    for (int attempt = 0; attempt < 3; ++attempt) {
+        init_result = ESP_OK;
+        for (size_t i = 0; i < sizeof(cmds) / sizeof(cmds[0]); ) {
+            const uint8_t n = cmds[i][0];
+            uint8_t buf[2] = { cmds[i][1], (n == 2) ? cmds[i + 1][1] : 0 };
+            init_result = send_cmd(buf, n);
+            if (init_result != ESP_OK) break;
+            if (buf[0] == 0x8d) vTaskDelay(pdMS_TO_TICKS(20));
+            if (buf[0] == 0xaf) vTaskDelay(pdMS_TO_TICKS(100));
+            i += n;
+        }
+        if (init_result == ESP_OK) return ESP_OK;
+        ESP_LOGW(TAG, "OLED init attempt %d failed (%s), resetting I2C bus",
+                 attempt + 1, esp_err_to_name(init_result));
+        i2c_master_bus_reset(handle);
+        vTaskDelay(pdMS_TO_TICKS(80));
+    }
+    return init_result;
+}
+
+static bool oled_task_reinit_pending;
+
 static void oled_task(void *arg)
 {
     bool last_ble = false, last_wifi = false, drawn = false;
@@ -247,6 +280,11 @@ static void oled_task(void *arg)
             continue;
         }
 
+        if (oled_task_reinit_pending && i2c_bus) {
+            if (oled_send_init_sequence(i2c_bus) == ESP_OK) {
+                oled_task_reinit_pending = false;
+            }
+        }
         if (render_and_flush(ble, wifi, view, freqs, amps)) {
             last_ble = ble;
             last_wifi = wifi;
@@ -256,9 +294,10 @@ static void oled_task(void *arg)
             drawn = true;
         } else {
             drawn = false;
+            oled_task_reinit_pending = true;
             ESP_LOGW(TAG, "OLED transfer failed, resetting bus and backing off");
             if (i2c_bus) i2c_master_bus_reset(i2c_bus);
-            vTaskDelay(pdMS_TO_TICKS(1000));
+            vTaskDelay(pdMS_TO_TICKS(500));
         }
     }
 }
@@ -274,11 +313,14 @@ bool oled_test_init(void)
     const int scl_pins[] = {PIN_I2C_SCL};
     const int sda_pins[] = {PIN_I2C_SDA};
     const int order_count = 1;
-    const char *port_name = "J2";
+    const char *port_name = "J2/J8";
 #endif
     static const uint8_t oled_addrs[] = {0x3C, 0x3D};
     i2c_master_bus_handle_t handle = NULL;
     int address = 0;
+
+    // Wait for SSD1306 onboard LDO and RC power-on reset to settle on cold boot.
+    vTaskDelay(pdMS_TO_TICKS(250));
 
     for (int wiring = 0; wiring < order_count && !address; wiring++) {
         i2c_master_bus_config_t bus = {
@@ -295,15 +337,17 @@ bool oled_test_init(void)
             return false;
         }
         ESP_LOGI(TAG, "Scanning %s SCL=GPIO%d SDA=GPIO%d", port_name, scl_pins[wiring], sda_pins[wiring]);
-        vTaskDelay(pdMS_TO_TICKS(100));
-        i2c_master_bus_reset(handle);
-        vTaskDelay(pdMS_TO_TICKS(10));
-        for (size_t idx = 0; idx < sizeof(oled_addrs); idx++) {
-            if (i2c_master_probe(handle, oled_addrs[idx], 50) == ESP_OK) {
-                ESP_LOGI(TAG, "OLED ACK at 0x%02X", oled_addrs[idx]);
-                address = oled_addrs[idx];
-                break;
+        for (int probe_try = 0; probe_try < 6 && !address; ++probe_try) {
+            i2c_master_bus_reset(handle);
+            vTaskDelay(pdMS_TO_TICKS(20));
+            for (size_t idx = 0; idx < sizeof(oled_addrs); idx++) {
+                if (i2c_master_probe(handle, oled_addrs[idx], 50) == ESP_OK) {
+                    ESP_LOGI(TAG, "OLED ACK at 0x%02X (try %d)", oled_addrs[idx], probe_try + 1);
+                    address = oled_addrs[idx];
+                    break;
+                }
             }
+            if (!address) vTaskDelay(pdMS_TO_TICKS(120));
         }
         if (!address) {
             i2c_del_master_bus(handle);
@@ -325,31 +369,7 @@ bool oled_test_init(void)
         return false;
     }
 
-    // SSD1306 128x64 (0.96"): send per-command chunks with bus-reset retry for J5/weak pull-up stability.
-    static const uint8_t cmds[][2] = {
-        {1, 0xae}, {2, 0xd5}, {0, 0x80}, {2, 0xa8}, {0, 0x3f},
-        {2, 0xd3}, {0, 0x00}, {1, 0x40}, {2, 0x8d}, {0, 0x14},
-        {2, 0x20}, {0, 0x00}, {1, 0xa1}, {1, 0xc8}, {2, 0xda}, {0, 0x12},
-        {2, 0x81}, {0, 0x8f}, {2, 0xd9}, {0, 0xf1}, {2, 0xdb}, {0, 0x40},
-        {1, 0xa4}, {1, 0xa6}, {1, 0xaf}
-    };
-    esp_err_t init_result = ESP_OK;
-    for (int attempt = 0; attempt < 2; ++attempt) {
-        init_result = ESP_OK;
-        for (size_t i = 0; i < sizeof(cmds) / sizeof(cmds[0]); ) {
-            const uint8_t n = cmds[i][0];
-            uint8_t buf[2] = { cmds[i][1], (n == 2) ? cmds[i + 1][1] : 0 };
-            init_result = send_cmd(buf, n);
-            if (init_result != ESP_OK) break;
-            if (buf[0] == 0x8d) vTaskDelay(pdMS_TO_TICKS(10));
-            i += n;
-        }
-        if (init_result == ESP_OK) break;
-        ESP_LOGW(TAG, "OLED init attempt %d failed (%s), resetting I2C bus",
-                 attempt + 1, esp_err_to_name(init_result));
-        i2c_master_bus_reset(handle);
-        vTaskDelay(pdMS_TO_TICKS(50));
-    }
+    esp_err_t init_result = oled_send_init_sequence(handle);
     if (init_result != ESP_OK) {
         ESP_LOGE(TAG, "OLED initialization failed: %s", esp_err_to_name(init_result));
         i2c_master_bus_rm_device(display);
@@ -357,6 +377,7 @@ bool oled_test_init(void)
         i2c_del_master_bus(handle);
         return false;
     }
+    oled_task_reinit_pending = false;
 
     i2c_bus = handle;
     BaseType_t ok = xTaskCreatePinnedToCore(oled_task, "oled", 3072, NULL, 2, &oled_task_handle, 0);
